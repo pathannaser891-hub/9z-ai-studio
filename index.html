@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9Z AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b14;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#15182a;
+ border-bottom:1px solid #30344c;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#9b83ff}
+.tag{color:#a7a9bb;font-size:12px}
+main{max-width:650px;margin:auto;padding:22px}
+h1{font-size:32px;margin-bottom:8px}
+p{color:#aeb1c5;line-height:1.5}
+.card{
+ background:#15182a;border:1px solid #30344c;
+ border-radius:17px;padding:18px;margin-top:20px;
+}
+label{display:block;margin:15px 0 8px;font-weight:bold}
+textarea,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#0c1020;color:white;
+ border:1px solid #414663;font-size:15px;
+}
+textarea{height:125px;resize:vertical}
+input[type=file]{width:100%;color:white}
+button{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#7455ee,#a34be8);
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:20px;cursor:pointer;
+}
+.preview{
+ width:100%;max-height:260px;object-fit:contain;
+ margin-top:15px;border-radius:12px;display:none;
+}
+.result{
+ background:#0c1020;padding:15px;border-radius:10px;
+ margin-top:18px;color:#c9c5ff;display:none;
+}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">✨ 9Z AI STUDIO</div>
+  <div class="tag">YOUR CARTOON CREATION WORLD</div>
+ </div>
+ <div>🎬 AI</div>
+</header>
+
+<main>
+ <h1>Create 3D Cartoon Videos</h1>
+ <p>Turn your imagination into beautiful cartoon stories.</p>
+
+ <div class="card">
+  <h2>🎨 Create Your Cartoon</h2>
+
+  <label>Write Your Story</label>
+  <textarea id="story" placeholder="Example: Sheru meets a little white kitten in a beautiful village..."></textarea>
+
+  <label>Upload Character Image</label>
+  <input type="file" id="image" accept="image/*">
+  <img id="preview" class="preview">
+
+  <label>Video Style</label>
+  <select id="style">
+   <option>3D Cartoon Animation</option>
+   <option>Pixar-like Cartoon</option>
+   <option>Fantasy Cartoon</option>
+   <option>Kids Animation</option>
+  </select>
+
+  <label>Video Duration</label>
+  <select id="duration">
+   <option>30 Seconds</option>
+   <option>60 Seconds</option>
+   <option>90 Seconds</option>
+  </select>
+
+  <label>Voice Language</label>
+  <select id="voice">
+   <option>Hindi</option>
+   <option>English</option>
+   <option>Urdu</option>
+  </select>
+
+  <button onclick="generate()">✨ Generate Cartoon Video</button>
+
+  <div class="result" id="result">
+   Your project is ready to connect with an AI video generation service.
+  </div>
+ </div>
+</main>
+
+<footer>© 2026 9Z AI STUDIO | Create Your Imagination</footer>
+
+<script>
+const imageInput=document.getElementById('image');
+imageInput.addEventListener('change',function(){
+ const file=this.files[0];
+ if(file){
+  const preview=document.getElementById('preview');
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+
+function generate(){
+ const story=document.getElementById('story').value.trim();
+ if(!story){
+  alert('Please write your cartoon story first!');
+  return;
+ }
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').innerText=
+ 'Your story is saved in this page. AI video generation needs a connected video API. This demo does not generate a video yet.';
+}
+</script>
+</body>
+    </html>
+    
